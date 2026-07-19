@@ -1,0 +1,361 @@
+/* =========================================
+   ДЕТАЛІ ПРЕПАРАТУ
+   ========================================= */
+
+/* Шапка сторінки (додано нижню лінію) */
+.med-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 20px 16px;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+    z-index: 20;
+}
+
+.header-title-container {
+    flex: 1;
+    margin: 0 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: none;
+    background-color: var(--background);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.btn-header-icon:active {
+    transform: scale(0.95);
+}
+
+.btn-header-icon.danger {
+    color: #ef4444;
+    background-color: rgba(239, 68, 68, 0.05);
+    box-shadow: none;
+}
+
+/* Основний контент (Фон тепер білий) */
+.med-content {
+    background-color: #FFFFFF;
+    padding: 20px 20px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.med-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Головна картка (Фон E8F5E9, прибрано рамку) */
+.hero-card {
+    background-color: #E8F5E9;
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+}
+
+/* Об'ємна іконка з фігми */
+.hero-icon-box {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    background-color: #FFFFFF;
+    color: rgba(0, 137, 123, 0.7);
+    /* text-primary/70 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    /* shadow-sm */
+}
+
+.hero-icon-box .material-symbols-rounded {
+    font-size: 32px;
+}
+
+.hero-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-med-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.hero-med-subtitle {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    margin-bottom: 12px;
+}
+
+/* Бейдж У базі (білий фон, щит, первинний колір) */
+.badge-db {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background-color: #FFFFFF;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-db .material-symbols-rounded {
+    font-size: 14px;
+}
+
+/* Теги */
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag-chip {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+/* Сітка інформації (Фон F8F9FA) */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.info-card {
+    background-color: #F8F9FA;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.info-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.info-val {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+/* Опис препарату (Фон E8F5E9) */
+.desc-card {
+    background-color: #E8F5E9;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.desc-text {
+    font-size: 13px;
+    color: #004D40;
+    line-height: 1.5;
+}
+
+/* Залишки */
+.stock-card {
+    background-color: var(--background);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--border);
+}
+
+.stock-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.stock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.stock-row:last-child {
+    margin-bottom: 0;
+}
+
+.stock-label {
+    font-size: 14px;
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+
+.stock-val {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--foreground);
+}
+
+/* Стилі для бейджа дати з Аптечки */
+.inv-card-date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    justify-content: flex-end;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.exp-safe {
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+}
+
+.exp-danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.exp-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+/* Форма додавання даних */
+.contribute-card {
+    background-color: rgba(0, 137, 123, 0.05);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(0, 137, 123, 0.15);
+}
+
+.contribute-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #00796B;
+    margin-bottom: 6px;
+}
+
+.contribute-desc {
+    font-size: 12px;
+    color: #004D40;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.contribute-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.contribute-input:focus {
+    border-color: var(--primary);
+}
+
+.btn-contribute {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Нижня кнопка "Швидкий прийом" (додано верхню лінію, прибрано градієнт) */
+.bottom-action-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px 20px 24px;
+    background-color: #FFFFFF;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    z-index: 30;
+}
+
+.btn-quick-take {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 16px rgba(0, 137, 123, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-quick-take:active {
+    transform: scale(0.98);
+}

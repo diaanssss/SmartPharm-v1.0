@@ -1,0 +1,259 @@
+/* --- Floating Action Button (FAB) --- */
+.fab {
+    position: fixed !important;
+    bottom: 110px !important;
+    /* Піднімаємо кнопку над меню */
+    right: 20px !important;
+    /* Фіксуємо справа */
+    z-index: 9998 !important;
+    width: 56px;
+    height: 56px;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 137, 123, 0.4);
+    text-decoration: none;
+    transition: transform 0.2s;
+    z-index: 100;
+}
+
+.fab:active {
+    transform: scale(0.9);
+}
+
+.fab .material-symbols-rounded {
+    font-size: 28px;
+    font-weight: 500;
+}
+
+@media (min-width: 600px) {
+    .fab {
+        /* Прив'язуємо кнопку до центру екрану, а не до правого краю монітора */
+        /* 220px - це приблизно половина ширини блоку (480/2) мінус відступ */
+        right: calc(50% - 187px) !important;
+    }
+}
+
+/* =========================================
+   СТИЛІ ДЛЯ СТОРІНОК З ФОРМАМИ
+   ========================================= */
+
+/* Шапка сторінки та контейнер */
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 20px 16px;
+    background-color: var(--background);
+}
+
+.back-btn {
+    color: var(--foreground);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.form-container {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+    background-color: var(--background);
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label-new {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+/* Стандартні поля вводу (Текст, Час, Дата) */
+.form-input-custom {
+    width: 100%;
+    background-color: var(--app-bg);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--foreground);
+    outline: none;
+    transition: all 0.2s;
+    font-family: inherit;
+    /* Важливо для полів дати/часу */
+}
+
+.form-input-custom::placeholder {
+    color: rgba(120, 144, 156, 0.55);
+}
+
+.form-input-custom:focus {
+    border-color: rgba(0, 137, 123, 0.35);
+    background-color: var(--background);
+}
+
+/* Кнопки */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 137, 123, 0.2);
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-add-time {
+    background: transparent;
+    border: none;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* --- Кастомний Dropdown (Випадаючий список) --- */
+.custom-select-wrapper {
+    position: relative;
+}
+
+.custom-select-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    background-color: var(--app-bg);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.custom-select-trigger:focus-within {
+    border-color: rgba(0, 137, 123, 0.35);
+    background-color: var(--background);
+}
+
+.select-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+/* Саме меню, яке випадає */
+.custom-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    z-index: 30;
+    overflow: hidden;
+    display: none;
+}
+
+.custom-dropdown-menu.show {
+    display: block;
+}
+
+/* Елемент списку */
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.2s;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover,
+.dropdown-item.selected {
+    background-color: rgba(0, 137, 123, 0.05);
+}
+
+.dropdown-item .item-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.dropdown-item .check-icon {
+    display: none;
+    color: var(--primary);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dropdown-item.selected .check-icon {
+    display: block;
+}
+
+/* Кольорові іконки для списків */
+.icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-box .material-symbols-rounded {
+    font-size: 18px;
+}
+
+.bg-green {
+    background-color: rgba(76, 175, 80, 0.15);
+    color: #2E7D32;
+}
+
+.bg-pink {
+    background-color: rgba(233, 30, 99, 0.15);
+    color: #C2185B;
+}
+
+.bg-orange {
+    background-color: rgba(255, 152, 0, 0.15);
+    color: #E65100;
+}
+
+.bg-blue {
+    background-color: rgba(33, 150, 243, 0.15);
+    color: #1565C0;
+}

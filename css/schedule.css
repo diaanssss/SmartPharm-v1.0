@@ -1,0 +1,244 @@
+/* Schedule Container & Time Header */
+.schedule-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: none;
+}
+
+.schedule-container.active {
+    display: block;
+}
+
+.time-group {
+    margin-bottom: 24px;
+}
+
+.time-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.time-text {
+    font-weight: 600;
+    color: var(--foreground);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.time-text .material-symbols-rounded {
+    color: var(--primary);
+    background-color: var(--accent);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.time-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--border);
+}
+
+.time-fraction {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+
+/* --- Med Card (Оновлено за Tailwind кодом) --- */
+.med-card {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background-color: var(--background);
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    /* М'яка тінь */
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.med-card:hover {
+    border-color: var(--border);
+}
+
+/* --- Видима частина (завжди на екрані) --- */
+.med-card-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 16px;
+}
+
+.med-card.taken {
+    background-color: rgba(0, 137, 123, 0.03);
+    /* bg-primary/[0.03] */
+    border-color: rgba(0, 137, 123, 0.15);
+    /* border-primary/15 */
+}
+
+.med-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background-color: rgba(0, 137, 123, 0.1);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.med-card.taken .med-icon {
+    background-color: rgba(0, 137, 123, 0.1);
+    /* bg-primary/10 */
+}
+
+.med-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.med-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: 4px;
+}
+
+.med-card.taken .med-name {
+    text-decoration: line-through;
+    color: var(--muted-foreground);
+}
+
+.med-dosage {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted-foreground);
+}
+
+/* Actions (Buttons) */
+.btn-take,
+.badge-taken {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.btn-take {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+
+
+.btn-take:active {
+    transform: scale(0.9);
+}
+
+/* active:scale-90 */
+
+.badge-taken {
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    cursor: default;
+}
+
+.btn-take .material-symbols-rounded,
+.badge-taken .material-symbols-rounded {
+    font-size: 14px;
+}
+
+/* --- Прихована частина (Акордеон) --- */
+.med-card-details {
+    display: none;
+    /* Жорстко ховаємо за замовчуванням */
+    flex-direction: column;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+    gap: 12px;
+    animation: fadeIn 0.3s ease;
+}
+
+/* МАГІЯ: Показуємо деталі, коли є клас .expanded */
+.med-card.expanded .med-card-details {
+    display: flex;
+}
+
+.details-text p {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: var(--foreground);
+    line-height: 1.4;
+}
+
+.details-text b {
+    color: var(--muted-foreground);
+    font-weight: 600;
+    margin-right: 4px;
+}
+
+/* Кнопки видалення */
+.delete-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn-outline-danger {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    border-radius: 14px;
+    background: transparent;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-fill-danger {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,115 @@
+/* --- СТИЛІ ДЛЯ СТОРІНКИ ДОВІДКИ --- */
+html {
+    scroll-behavior: smooth;
+    /* Плавна прокрутка до якорів */
+}
+
+.guide-container {
+    padding: 16px 20px;
+    padding-bottom: 120px;
+    /* Відступ для нижнього меню */
+}
+
+/* Блок змісту */
+.guide-toc {
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.guide-toc-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.guide-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.guide-toc-list a {
+    text-decoration: none;
+    color: var(--primary);
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background-color: var(--secondary);
+    border-radius: 8px;
+    transition: opacity 0.2s;
+}
+
+.guide-toc-list a:active {
+    opacity: 0.7;
+}
+
+/* Блоки контенту */
+.guide-section {
+    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    scroll-margin-top: 80px;
+    /* Щоб при прокрутці заголовок не ховався під шапку */
+}
+
+.guide-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.guide-section-header .material-symbols-rounded {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.guide-section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.guide-section-content p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.guide-section-content p:last-child {
+    margin-bottom: 0;
+}
+
+.guide-section-content ul {
+    margin: 0 0 12px 0;
+    padding-left: 20px;
+    color: #4b5563;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.guide-section-content li {
+    margin-bottom: 6px;
+}
+
+.guide-section-content strong {
+    color: #1f2937;
+}

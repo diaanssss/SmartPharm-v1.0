@@ -1,0 +1,342 @@
+/* Header & Progress Bar */
+.header {
+    background-color: var(--background);
+    padding: 24px 20px 16px;
+}
+
+.header-date {
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.header-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--foreground);
+}
+
+.header-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stats-text {
+    text-align: right;
+}
+
+.stats-fraction {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.stats-label {
+    font-size: 10px;
+    color: var(--muted-foreground);
+}
+
+.bell-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--foreground);
+}
+
+.progress-container {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(0, 137, 123, 0.1);
+    border-radius: 2px;
+    margin-top: 16px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+}
+
+/* --- Weekly Calendar Strip --- */
+.header-date-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    transition: opacity 0.2s;
+}
+
+.header-date-wrapper:active {
+    opacity: 0.7;
+}
+
+.header-date-wrapper .header-date {
+    margin-bottom: 0;
+}
+
+/* Скидаємо старий відступ */
+
+.weekly-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 16px 0 4px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+    /* Ховаємо скролл для Firefox */
+    display: none;
+    /* За замовчуванням сховано */
+    animation: slideDown 0.3s ease;
+}
+
+.weekly-strip.show {
+    display: flex;
+}
+
+.weekly-strip::-webkit-scrollbar {
+    display: none;
+}
+
+/* Ховаємо скролл для Chrome/Safari */
+
+.day-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 64px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--muted-foreground);
+    background-color: transparent;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.day-card:hover {
+    background-color: var(--muted);
+}
+
+.day-card.active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.25);
+}
+
+.day-name {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.day-num {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.day-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: transparent;
+    margin-top: 4px;
+}
+
+.day-card.has-dot .day-dot {
+    background-color: var(--primary);
+}
+
+.day-card.active.has-dot .day-dot {
+    background-color: var(--primary-foreground);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   ВКЛАДКИ СІМ'Ї (Family Tabs)
+   ========================================= */
+
+.family-tabs {
+    background-color: var(--background);
+    /* Повертаємо білий фон шапки */
+    display: flex;
+    gap: 8px;
+    padding: 0 20px 16px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    /* Повертаємо лінію розділення */
+    scrollbar-width: none;
+}
+
+.family-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+/* Самі кнопки (Діана, Андрій) */
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 12px;
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    font-weight: 500;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.tab.active {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.tab-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: inherit;
+}
+
+.tab.active .tab-avatar {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Кнопка додавання (+) */
+.tab-add-family {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    /* Ідеальний розмір під вкладки */
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 137, 123, 0.4);
+    color: var(--primary);
+    text-decoration: none;
+    background-color: transparent;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.tab-add-family:active {
+    background-color: rgba(0, 137, 123, 0.08);
+    transform: scale(0.95);
+}
+
+.tab-add-family .material-symbols-rounded {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+    /* Твій оригінальний код */
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 20px 24px;
+    background-color: var(--background);
+    border-top: 1px solid var(--border);
+
+    /* Додаємо жорстку фіксацію екрану БЕЗ зміни HTML */
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    z-index: 9999 !important;
+    /* Робить меню поверх усього іншого */
+
+    /* Відступ для системних кнопок: беремо безпечну зону + додаємо ще 15px запасу */
+    padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 15px) !important;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.nav-icon-wrapper {
+    width: 48px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    transition: background-color 0.2s;
+}
+
+.nav-item.active {
+    color: var(--primary);
+}
+
+.nav-item.active .nav-icon-wrapper {
+    background-color: var(--secondary);
+}
+
+.nav-item .material-symbols-rounded {
+    font-size: 24px;
+}
+
+/* Правила ТІЛЬКИ для екранів ширших за телефон (планшети, ноутбуки) */
+@media (min-width: 600px) {
+    .bottom-nav {
+        /* Відкріплюємо від лівого краю і центруємо по екрану */
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+
+        /* Обмежуємо ширину меню, щоб вона дорівнювала ширині твого додатка */
+        max-width: 414px !important;
+
+        /* Додаємо легкі рамки по боках, щоб зливалося з контентом */
+        border-left: 1px solid var(--border);
+        border-right: 1px solid var(--border);
+    }
+
+
+}

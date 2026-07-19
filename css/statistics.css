@@ -1,0 +1,351 @@
+/* =========================================
+   СТАТИСТИКА (Без інлайн-стилів)
+   ========================================= */
+.stat-page-bg {
+    background-color: #F8F9FA;
+}
+
+.stat-header-block {
+    background-color: var(--background);
+    padding: 24px 20px 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+}
+
+.stat-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: 4px;
+}
+
+.stat-subtitle {
+    font-size: 13px;
+    color: var(--muted-foreground);
+}
+
+.stat-content {
+    padding: 0 20px 50px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.stat-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* 4 Картки (Grid) */
+.stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.stat-box {
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.stat-label-main {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.5);
+    margin-bottom: 2px;
+}
+
+.stat-label-sub {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.box-total {
+    background-color: #E0F7FA;
+}
+
+.box-total .stat-number {
+    color: #0097A7;
+}
+
+.box-expired {
+    background-color: #FCE4EC;
+}
+
+.box-expired .stat-number {
+    color: #E91E63;
+}
+
+.box-low {
+    background-color: #FFF8E1;
+}
+
+.box-low .stat-number {
+    color: #F59E0B;
+}
+
+.box-taken {
+    background-color: #E8F5E9;
+}
+
+.box-taken .stat-number {
+    color: #2E7D32;
+}
+
+/* Графік розкладу */
+.chart-card {
+    background-color: var(--background);
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.chart-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.chart-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.chart-bars {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    height: 60px;
+}
+
+.chart-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.bar-track {
+    width: 100%;
+    max-width: 24px;
+    height: 40px;
+    border-radius: 4px;
+    background-color: rgba(0, 137, 123, 0.1);
+    display: flex;
+    align-items: flex-end;
+}
+
+.bar-fill {
+    width: 100%;
+    border-radius: 4px;
+    background-color: var(--primary);
+    min-height: 4px;
+}
+
+.chart-day {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+}
+
+/* Потребують уваги (Список) */
+.attention-card {
+    background-color: var(--background);
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.attention-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.attention-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.attention-title .material-symbols-rounded {
+    color: #F59E0B;
+    font-size: 20px;
+}
+
+.attention-count {
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.attention-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.attention-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.attention-item:last-child {
+    border-bottom: none;
+}
+
+/* Класи для різних станів (замість інлайн стилів) */
+.att-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.icon-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #F59E0B;
+}
+
+.att-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.att-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.att-reason {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.text-danger {
+    color: #ef4444;
+}
+
+.text-warning {
+    color: #F59E0B;
+}
+
+.att-qty {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--foreground);
+}
+
+/* Порожні стани та помилки */
+.empty-attention {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted-foreground);
+    font-size: 14px;
+}
+
+.error-attention {
+    padding: 24px;
+    color: #ef4444;
+    font-size: 13px;
+    font-weight: 500;
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Кнопка Експорту */
+.btn-export {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #00796B;
+    color: white;
+    border-radius: 24px;
+    padding: 20px;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 121, 107, 0.3);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-export:active {
+    transform: scale(0.98);
+}
+
+.export-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.export-text {
+    flex: 1;
+    margin: 0 16px;
+}
+
+.export-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.export-sub {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.8;
+}

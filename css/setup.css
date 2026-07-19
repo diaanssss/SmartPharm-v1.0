@@ -1,0 +1,270 @@
+/* =========================================
+   НАЛАШТУВАННЯ СІМ'Ї (ЗАПРОШЕННЯ)
+   ========================================= */
+
+.setup-container {
+    background-color: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 20px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.setup-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+
+.setup-subtitle {
+    font-size: 13px;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+    margin-bottom: 32px;
+}
+
+/* Ілюстрація з колами */
+.setup-illustration {
+    background-color: #E8F5E9;
+    border-radius: 24px;
+    padding: 32px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+.setup-illustration::before,
+.setup-illustration::after {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background-color: rgba(0, 137, 123, 0.05);
+    border-radius: 50%;
+}
+
+.setup-illustration::before {
+    left: -30px;
+    top: -30px;
+}
+
+.setup-illustration::after {
+    right: -30px;
+    bottom: -30px;
+}
+
+.avatar-circle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+}
+
+.avatar-icon {
+    width: 48px;
+    height: 48px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0, 137, 123, 0.2);
+}
+
+.avatar-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Картки вибору */
+.setup-card {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: all 0.2s;
+    cursor: pointer;
+    background-color: #FFFFFF;
+}
+
+.setup-card.active {
+    border-color: var(--primary);
+    background-color: #F4FBFA;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: #E8F5E9;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-text {
+    flex: 1;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: 4px;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: var(--muted-foreground);
+}
+
+/* Радіо-кнопка (імітація) */
+.radio-circle {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.setup-card.active .radio-circle {
+    border-color: var(--primary);
+    background-color: var(--primary);
+}
+
+.setup-card.active .radio-circle::after {
+    content: '\e5ca';
+    font-family: 'Material Symbols Rounded';
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Прихований контент */
+.card-content {
+    display: none;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 137, 123, 0.1);
+    animation: fadeIn 0.3s ease;
+}
+
+.setup-card.active .card-content {
+    display: block;
+}
+
+/* Блок з кодом */
+.invite-code-box {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.code-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.code-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+}
+
+.btn-copy {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* Поле вводу для приєднання */
+.join-input-wrapper {
+    display: flex;
+    gap: 8px;
+}
+
+.join-input {
+    flex: 1;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.join-input:focus {
+    border-color: var(--primary);
+}
+
+.btn-ok {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Нижня кнопка */
+.bottom-btn-wrapper {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.btn-continue {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+    background-color: var(--primary);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 137, 123, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}

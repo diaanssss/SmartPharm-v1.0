@@ -1,0 +1,351 @@
+/* =========================================
+   НАЛАШТУВАННЯ
+   ========================================= */
+.settings-page-bg {
+    background-color: #F8F9FA;
+}
+
+/* ВИПРАВЛЕНО: Додано стилі для шапки */
+.settings-header-block {
+    background-color: var(--background);
+    padding: 24px 20px 24px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+}
+
+.settings-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: 4px;
+}
+
+.settings-content {
+    padding: 0 20px 50px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.settings-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Заголовки секцій (ПРОФІЛЬ, ДІМ, ДОДАТОК) */
+.section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 24px 0 8px 12px;
+}
+
+.section-label:first-child {
+    margin-top: 0;
+}
+
+/* Універсальна картка налаштувань */
+.settings-card {
+    background-color: var(--background);
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* Елемент списку всередині картки */
+.settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: inherit;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.settings-item:active {
+    background-color: var(--muted);
+}
+
+.settings-item:last-child {
+    border-bottom: none;
+}
+
+/* Інформація всередині елемента */
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 0;
+}
+
+.item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.item-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--foreground);
+}
+
+.item-subtitle {
+    font-size: 12px;
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+
+.text-danger {
+    color: #ef4444;
+}
+
+.text-primary {
+    color: var(--primary);
+}
+
+/* Аватарки */
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 18px;
+    border-radius: 16px;
+}
+
+.avatar-lg {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+    border-radius: 20px;
+}
+
+.avatar-md {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+
+/* ВИПРАВЛЕНО: Ідеально рівний пунктирний аватар */
+.avatar-dashed {
+    background-color: transparent;
+    border: 1.5px dashed var(--primary);
+    color: var(--primary);
+}
+
+.bg-soft-teal {
+    background-color: rgba(0, 137, 123, 0.15);
+    color: #00796B;
+}
+
+.bg-soft-blue {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #1D4ED8;
+}
+
+.bg-soft-rose {
+    background-color: rgba(244, 63, 94, 0.15);
+    color: #BE123C;
+}
+
+.bg-soft-orange {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: #B45309;
+}
+
+.bg-soft-purple {
+    background-color: rgba(139, 92, 246, 0.15);
+    color: #6D28D9;
+}
+
+/* Іконки всередині елементів */
+.item-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.icon-danger-soft {
+    background-color: rgba(239, 68, 68, 0.05);
+    color: #ef4444;
+}
+
+/* Елементи управління */
+.item-action {
+    color: var(--muted-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon-soft {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgba(239, 68, 68, 0.05);
+    color: rgba(239, 68, 68, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Тумблер (Switch) */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--border);
+    transition: .3s;
+    border-radius: 26px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.toggle-switch input:checked+.toggle-slider {
+    background-color: var(--primary);
+}
+
+.toggle-switch input:checked+.toggle-slider:before {
+    transform: translateX(22px);
+}
+
+/* Модальне вікно для зміни імені */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: var(--background);
+    width: 90%;
+    max-width: 320px;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transform: scale(0.95);
+    transition: transform 0.2s;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    outline: none;
+}
+
+.modal-input:focus {
+    border-color: var(--primary);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-modal {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-cancel {
+    background: var(--muted);
+    color: var(--muted-foreground);
+}
+
+.btn-confirm {
+    background: var(--primary);
+    color: white;
+}
+
+.app-version {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 32px;
+    font-weight: 500;
+}
